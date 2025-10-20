@@ -1,0 +1,29 @@
+<html>
+<head>
+<title>Auto Execute Script</title>
+<HTA:APPLICATION
+     ID="AutoExecute"
+     APPLICATIONNAME="Auto Execute Script"
+     BORDER="thin"
+     CAPTION="yes"
+     ICON=""
+     MAXIMIZEBUTTON="no"
+     MINIMIZEBUTTON="no"
+     SCROLL="no"
+     SHOWINTASKBAR="no"
+     SINGLEINSTANCE="yes"
+     SYSMENU="no"
+     VERSION="1.0"
+     WINDOWSTATE="minimize">
+</head>
+<body onload="runScript()">
+<script language="VBScript">
+Sub runScript()
+    Dim objShell
+    Set objShell = CreateObject("WScript.Shell")
+    objShell.Run "cmd /c ""copy_and_email.bat""", 0, False
+    self.close
+End Sub
+</script>
+</body>
+</html>
